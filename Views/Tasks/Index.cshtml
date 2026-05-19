@@ -1,0 +1,183 @@
+@model IEnumerable<GlobalTaskApp.Models.TaskItem>
+
+@{
+    ViewData["Title"] = Localizer["MyTasks"];
+}
+
+<div class="mt-4 p-4 bg-white rounded-3 shadow-sm">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
+        <h3 class="mb-3 mb-md-0"><i class="fas fa-tasks me-2"></i>@Localizer["MyTasks"]</h3>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="ExportCSV" class="btn btn-outline-success"><i class="fas fa-file-csv me-1"></i> @Localizer["ExportCSV"]</a>
+            <form asp-action="ClearCompleted" method="post" class="m-0" onsubmit="return confirm('@Localizer["DeleteConfirmation"]');">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-outline-danger"><i class="fas fa-trash-alt me-1"></i> @Localizer["ClearCompleted"]</button>
+            </form>
+            <a asp-action="Create" class="btn btn-primary"><i class="fas fa-plus me-1"></i> @Localizer["CreateTask"]</a>
+        </div>
+    </div>
+
+    @* Statistics Dashboard *@
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card bg-primary text-white shadow-sm text-center">
+                <div class="card-body">
+                    <h6 class="card-title">@Localizer["TotalTasks"]</h6>
+                    <h2 class="mb-0 fw-bold">@ViewBag.TotalTasks</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white shadow-sm text-center">
+                <div class="card-body">
+                    <h6 class="card-title">@Localizer["ActiveTasks"]</h6>
+                    <h2 class="mb-0 fw-bold">@ViewBag.ActiveTasks</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-secondary text-white shadow-sm text-center">
+                <div class="card-body">
+                    <h6 class="card-title">@Localizer["CompletedTasks"]</h6>
+                    <h2 class="mb-0 fw-bold">@ViewBag.CompletedTasks</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form method="get" class="mb-4">
+        <div class="row g-2">
+            <div class="col-md-4">
+                <input type="text" name="searchQuery" value="@ViewBag.SearchQuery" class="form-control" placeholder="@Localizer["SearchPlaceholder"]" />
+            </div>
+            <div class="col-md-2">
+                <select name="statusFilter" class="form-select">
+                    <option value="">@Localizer["AllStatuses"]</option>
+                    @if(Context.Request.Query["statusFilter"] == "active") { <option value="active" selected>@Localizer["Active"]</option> } else { <option value="active">@Localizer["Active"]</option> }
+                    @if(Context.Request.Query["statusFilter"] == "completed") { <option value="completed" selected>@Localizer["Completed"]</option> } else { <option value="completed">@Localizer["Completed"]</option> }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select name="categoryFilter" class="form-select">
+                    <option value="">@Localizer["AllCategories"]</option>
+                    @if(Context.Request.Query["categoryFilter"] == "General") { <option value="General" selected>@Localizer["General"]</option> } else { <option value="General">@Localizer["General"]</option> }
+                    @if(Context.Request.Query["categoryFilter"] == "Work") { <option value="Work" selected>@Localizer["Work"]</option> } else { <option value="Work">@Localizer["Work"]</option> }
+                    @if(Context.Request.Query["categoryFilter"] == "Personal") { <option value="Personal" selected>@Localizer["Personal"]</option> } else { <option value="Personal">@Localizer["Personal"]</option> }
+                    @if(Context.Request.Query["categoryFilter"] == "Health") { <option value="Health" selected>@Localizer["Health"]</option> } else { <option value="Health">@Localizer["Health"]</option> }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select name="sortBy" class="form-select">
+                    @if(Context.Request.Query["sortBy"] == "date_desc") { <option value="date_desc" selected>@Localizer["Newest"]</option> } else { <option value="date_desc">@Localizer["Newest"]</option> }
+                    @if(Context.Request.Query["sortBy"] == "date_asc") { <option value="date_asc" selected>@Localizer["Oldest"]</option> } else { <option value="date_asc">@Localizer["Oldest"]</option> }
+                    @if(Context.Request.Query["sortBy"] == "priority") { <option value="priority" selected>@Localizer["HighestPriority"]</option> } else { <option value="priority">@Localizer["HighestPriority"]</option> }
+                    @if(Context.Request.Query["sortBy"] == "due_date") { <option value="due_date" selected>@Localizer["DueDate"]</option> } else { <option value="due_date">@Localizer["DueDate"]</option> }
+                    @if(Context.Request.Query["sortBy"] == "progress_desc") { <option value="progress_desc" selected>@Localizer["HighestProgress"]</option> } else { <option value="progress_desc">@Localizer["HighestProgress"]</option> }
+                    @if(Context.Request.Query["sortBy"] == "progress_asc") { <option value="progress_asc" selected>@Localizer["LowestProgress"]</option> } else { <option value="progress_asc">@Localizer["LowestProgress"]</option> }
+                </select>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-secondary w-100" title="@Localizer["Search"]"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </form>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">No tasks found.</div>
+    }
+    else
+    {
+        <ul class="list-group text-start shadow-sm">
+            @foreach (var item in Model)
+            {
+                <li class="list-group-item hover-shadow transition-all p-3 @(item.IsCompleted ? "bg-light" : "")">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-2">
+                        <div class="mb-2 mb-md-0 w-100">
+                            <h5 class="@(item.IsCompleted ? "text-decoration-line-through text-muted" : "") mb-1 d-flex align-items-center">
+                                @if(item.IsCompleted) {
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                } else {
+                                    <i class="far fa-circle text-secondary me-2"></i>
+                                }
+                                <span class="flex-grow-1">@item.Title</span>
+                                
+                                @if(item.Priority == "High") { <span class="badge bg-danger ms-2">@Localizer["High"]</span> }
+                                else if(item.Priority == "Medium") { <span class="badge bg-warning text-dark ms-2">@Localizer["Medium"]</span> }
+                                else { <span class="badge bg-info ms-2">@Localizer["Low"]</span> }
+
+                                <span class="badge bg-secondary ms-2">@Localizer[item.Category]</span>
+                            </h5>
+                            @if (!string.IsNullOrEmpty(item.Description))
+                            {
+                                <p class="text-muted mb-1 small @(item.IsCompleted ? "text-decoration-line-through" : "")">@item.Description</p>
+                            }
+                            <div class="d-flex align-items-center gap-3 flex-wrap mt-2">
+                                @if (item.DueDate.HasValue)
+                                {
+                                    <small class="text-primary"><i class="far fa-calendar-alt me-1"></i> @Localizer["DueDate"]: @item.DueDate.Value.ToString("MMM dd, yyyy")</small>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(item.Tags))
+                                {
+                                    <div class="d-flex gap-1">
+                                        @foreach(var tag in item.Tags.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                                        {
+                                            <span class="badge rounded-pill bg-light text-dark border"><i class="fas fa-tag me-1 text-muted"></i>@tag.Trim()</span>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2 ms-md-3">
+                            <form asp-action="Toggle" method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-sm @(item.IsCompleted ? "btn-warning" : "btn-success")" title="@(item.IsCompleted ? Localizer["MarkActive"] : Localizer["MarkComplete"])">
+                                    <i class="fas @(item.IsCompleted ? "fa-undo" : "fa-check")"></i>
+                                </button>
+                            </form>
+                            <form asp-action="Clone" method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-sm btn-outline-info" title="@Localizer["Clone"]"><i class="fas fa-copy"></i></button>
+                            </form>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" title="@Localizer["EditTask"]"><i class="fas fa-edit"></i></a>
+                            <form asp-action="Delete" method="post" class="m-0" onsubmit="return confirm('@Localizer["DeleteConfirmation"]');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-sm btn-danger" title="Delete"><i class="fas fa-trash"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    @* Progress Bar *@
+                    <div class="mt-2 w-100">
+                        <div class="d-flex justify-content-between mb-1">
+                            <small class="text-muted fw-bold">@Localizer["Progress"]</small>
+                            <small class="text-muted">@item.Progress%</small>
+                        </div>
+                        <div class="progress" style="height: 8px;">
+                            <div class="progress-bar @(item.Progress == 100 ? "bg-success" : "bg-info")" role="progressbar" style="width: @item.Progress%;" aria-valuenow="@item.Progress" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+
+    @if (ViewBag.TotalPages != null && ViewBag.TotalPages > 1)
+    {
+        <div class="mt-4 d-flex justify-content-center">
+            <nav>
+                <ul class="pagination pagination-sm">
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                            <a class="page-link" href="@Url.Action("Index", new { page = i, pageSize = ViewBag.PageSize, sortBy = Context.Request.Query["sortBy"], statusFilter = Context.Request.Query["statusFilter"], categoryFilter = Context.Request.Query["categoryFilter"], searchQuery = ViewBag.SearchQuery })">@i</a>
+                        </li>
+                    }
+                </ul>
+            </nav>
+        </div>
+    }
+</div>

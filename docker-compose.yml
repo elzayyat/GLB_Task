@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: Password123!
+      POSTGRES_DB: globaldb
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d globaldb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build: .
+    image: wael111/globaltaskapp:latest
+    ports:
+      - "8080:80"
+      - "8443:443"
+    environment:
+      - ASPNETCORE_URLS=https://+:443;http://+:80
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/app.crt
+      - ASPNETCORE_Kestrel__Certificates__Default__KeyPath=/https/app.key
+      - ConnectionStrings__DefaultConnection=Host=db;Database=globaldb;Username=admin;Password=Password123!
+    volumes:
+      - ./certs:/https:ro
+      - dp_keys:/home/appuser/.aspnet/DataProtection-Keys
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:
+  dp_keys:

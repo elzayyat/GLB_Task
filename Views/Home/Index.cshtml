@@ -1,0 +1,116 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IViewLocalizer Localizer
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="text-center">
+    <h1 class="display-4 fw-bold mb-4 shadow-sm p-3 rounded-3 bg-white">@Localizer["Welcome"]</h1>
+    
+    <div class="row mt-4 justify-content-center">
+        <div class="col-12 col-md-4 mb-3">
+            <div class="card bg-primary text-white p-4 rounded-3 shadow-sm hover-shadow transition-all">
+                <h5><i class="fas fa-clock me-2"></i>Cairo (EET)</h5>
+                <h3 id="clock-cairo" class="mb-0 fw-bold">--:--:--</h3>
+                <small id="date-cairo" class="text-light">---</small>
+            </div>
+        </div>
+        <div class="col-12 col-md-4 mb-3">
+            <div class="card bg-success text-white p-4 rounded-3 shadow-sm hover-shadow transition-all">
+                <h5><i class="fas fa-clock me-2"></i>London (GMT)</h5>
+                <h3 id="clock-london" class="mb-0 fw-bold">--:--:--</h3>
+                <small id="date-london" class="text-light">---</small>
+            </div>
+        </div>
+        <div class="col-12 col-md-4 mb-3">
+            <div class="card bg-warning text-dark p-4 rounded-3 shadow-sm hover-shadow transition-all">
+                <h5><i class="fas fa-clock me-2"></i>Tokyo (JST)</h5>
+                <h3 id="clock-tokyo" class="mb-0 fw-bold">--:--:--</h3>
+                <small id="date-tokyo" class="text-dark">---</small>
+            </div>
+        </div>
+    </div>
+
+    @if (User.Identity != null && User.Identity.IsAuthenticated)
+    {
+        <div class="mt-5 p-4 bg-white rounded-3 shadow-sm text-start">
+            <h3 class="mb-4 border-bottom pb-2"><i class="fas fa-chart-pie me-2"></i>Your Dashboard Analytics</h3>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="card border-info">
+                        <div class="card-body text-info text-center">
+                            <h5 class="card-title">Total Tasks</h5>
+                            <h2 class="display-4 fw-bold">@ViewBag.TotalTasks</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card border-primary">
+                        <div class="card-body text-primary text-center">
+                            <h5 class="card-title">Active Tasks</h5>
+                            <h2 class="display-4 fw-bold">@ViewBag.ActiveTasks</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card border-success">
+                        <div class="card-body text-success text-center">
+                            <h5 class="card-title">Completed Tasks</h5>
+                            <h2 class="display-4 fw-bold">@ViewBag.CompletedTasks</h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card border-danger">
+                        <div class="card-body text-danger text-center">
+                            <h5 class="card-title">High Priority</h5>
+                            <h2 class="display-4 fw-bold">@ViewBag.HighPriorityTasks</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a asp-controller="Tasks" asp-action="Index" class="btn btn-lg btn-primary"><i class="fas fa-tasks me-2"></i>Manage My Tasks</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="mt-5 p-5 bg-light rounded-3 shadow-sm">
+            <h3>Please <a asp-controller="Account" asp-action="Login">Log in</a> or <a asp-controller="Account" asp-action="Register">Register</a> to manage your personal tasks.</h3>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function updateClocks() {
+            const now = new Date();
+            
+            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+            const dateOptions = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
+            
+            // Format Cairo
+            const cairoTime = new Intl.DateTimeFormat('en-US', { ...timeOptions, timeZone: 'Africa/Cairo' }).format(now);
+            const cairoDate = new Intl.DateTimeFormat('en-US', { ...dateOptions, timeZone: 'Africa/Cairo' }).format(now);
+            document.getElementById('clock-cairo').innerText = cairoTime;
+            document.getElementById('date-cairo').innerText = cairoDate;
+
+            // Format London
+            const londonTime = new Intl.DateTimeFormat('en-US', { ...timeOptions, timeZone: 'Europe/London' }).format(now);
+            const londonDate = new Intl.DateTimeFormat('en-US', { ...dateOptions, timeZone: 'Europe/London' }).format(now);
+            document.getElementById('clock-london').innerText = londonTime;
+            document.getElementById('date-london').innerText = londonDate;
+
+            // Format Tokyo
+            const tokyoTime = new Intl.DateTimeFormat('en-US', { ...timeOptions, timeZone: 'Asia/Tokyo' }).format(now);
+            const tokyoDate = new Intl.DateTimeFormat('en-US', { ...dateOptions, timeZone: 'Asia/Tokyo' }).format(now);
+            document.getElementById('clock-tokyo').innerText = tokyoTime;
+            document.getElementById('date-tokyo').innerText = tokyoDate;
+        }
+        
+        setInterval(updateClocks, 1000);
+        updateClocks();
+    </script>
+}
