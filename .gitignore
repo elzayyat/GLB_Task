@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.log
+capture_dotnet_output.ps1
+run-*.log
+test-server*.log
+qc
+certs/
+.env

@@ -22,6 +22,7 @@ namespace GlobalTaskApp.Controllers
         {
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var query = _context.Tasks.Where(t => t.UserId == userId);
+            var originalSearchQuery = searchQuery;
 
             // Statistics
             ViewBag.TotalTasks = query.Count();
@@ -59,6 +60,8 @@ namespace GlobalTaskApp.Controllers
                 "date_asc" => query.OrderBy(t => t.CreatedAt),
                 "priority" => query.OrderByDescending(t => t.Priority == "High" ? 3 : t.Priority == "Medium" ? 2 : 1),
                 "due_date" => query.OrderBy(t => t.DueDate),
+                "progress_desc" => query.OrderByDescending(t => t.Progress),
+                "progress_asc" => query.OrderBy(t => t.Progress),
                 _ => query.OrderByDescending(t => t.CreatedAt), // date_desc default
             };
 
@@ -71,7 +74,7 @@ namespace GlobalTaskApp.Controllers
             ViewBag.CurrentPage = page;
             ViewBag.TotalPages = totalPages;
             ViewBag.PageSize = pageSize;
-            ViewBag.SearchQuery = searchQuery;
+            ViewBag.SearchQuery = originalSearchQuery;
             ViewBag.CategoryFilter = categoryFilter;
 
             return View(tasks);

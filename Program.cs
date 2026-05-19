@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using System.Net;
 using System.Globalization;
 using System.Text;
 using GlobalTaskApp.Data;
@@ -11,9 +12,16 @@ using GlobalTaskApp.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Database Configuration (PostgreSQL)
+// Database Configuration: PostgreSQL is the default runtime database.
+var defaultConnection = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(defaultConnection))
+{
+    throw new InvalidOperationException("Connection string 'DefaultConnection' is required. Configure PostgreSQL before starting the app.");
+}
+
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(defaultConnection, npgsql =>
+        npgsql.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null)));
 
 // Identity Configuration
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options => {
@@ -53,17 +61,19 @@ builder.Services.AddControllersWithViews()
     .AddDataAnnotationsLocalization();
 
 // CORS Configuration
+var allowedOrigins = builder.Configuration.GetSection("AllowedOrigins").Get<string[]>() ?? ["https://localhost:7030", "https://localhost:8443"];
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowSecureOrigins",
         policy => policy
-            .WithOrigins("https://localhost:8443") // Modify as needed for production
+            .WithOrigins(allowedOrigins)
             .AllowAnyMethod()
             .AllowAnyHeader()
             .AllowCredentials());
 });
 
 var app = builder.Build();
+var enableHttpsRedirection = builder.Configuration.GetValue("App:EnableHttpsRedirection", false);
 
 // Advanced Security Hardening: Security Headers Middleware
 app.Use(async (context, next) =>
@@ -73,18 +83,20 @@ app.Use(async (context, next) =>
     // Prevent MIME-sniffing
     context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
     // Content Security Policy (CSP)
-    context.Response.Headers.Append("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net;");
+    context.Response.Headers.Append("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' https://cdnjs.cloudflare.com data:; img-src 'self' data:;");
     // XSS Protection header (legacy but still useful for older browsers)
     context.Response.Headers.Append("X-XSS-Protection", "1; mode=block");
     await next();
 });
 
 // Localization Middleware
-var supportedCultures = new[] { "en", "ar", "fr" };
+var supportedCultures = new[] { "en", "ar", "fr", "es" };
 var localizationOptions = new RequestLocalizationOptions()
     .SetDefaultCulture(supportedCultures[0])
     .AddSupportedCultures(supportedCultures)
     .AddSupportedUICultures(supportedCultures);
+
+localizationOptions.ApplyCurrentCultureToResponseHeaders = true;
 
 app.UseRequestLocalization(localizationOptions);
 
@@ -95,7 +107,18 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+app.UseStatusCodePages(async context =>
+{
+    if (context.HttpContext.Response.StatusCode == (int)HttpStatusCode.NotFound)
+    {
+        await context.HttpContext.Response.WriteAsync("Not Found");
+    }
+});
+
+if (enableHttpsRedirection)
+{
+    app.UseHttpsRedirection();
+}
 app.UseStaticFiles();
 app.UseRouting();
 
@@ -110,7 +133,15 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-// Auto-apply migrations on startup safely
+app.MapGet("/health", async (AppDbContext db) =>
+{
+    var canConnect = await db.Database.CanConnectAsync();
+    return canConnect
+        ? Results.Ok(new { status = "ok", database = "postgres" })
+        : Results.Problem("Database connection failed.", statusCode: 503);
+});
+
+// Auto-apply migrations on startup
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();

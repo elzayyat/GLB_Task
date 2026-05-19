@@ -1,12 +1,14 @@
-version: '3.8'
-
 services:
   db:
     image: postgres:15-alpine
+    container_name: globaltaskapp-db
+    restart: unless-stopped
     environment:
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: Password123!
+      POSTGRES_PASSWORD: ROOT
       POSTGRES_DB: globaldb
+    ports:
+      - "5432:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
     healthcheck:
@@ -15,24 +17,41 @@ services:
       timeout: 5s
       retries: 5
 
-  web:
-    build: .
-    image: wael111/globaltaskapp:latest
-    ports:
-      - "8080:80"
-      - "8443:443"
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: globaltaskapp-pgadmin
+    restart: unless-stopped
     environment:
-      - ASPNETCORE_URLS=https://+:443;http://+:80
-      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/app.crt
-      - ASPNETCORE_Kestrel__Certificates__Default__KeyPath=/https/app.key
-      - ConnectionStrings__DefaultConnection=Host=db;Database=globaldb;Username=admin;Password=Password123!
-    volumes:
-      - ./certs:/https:ro
-      - dp_keys:/home/appuser/.aspnet/DataProtection-Keys
+      PGADMIN_DEFAULT_EMAIL: admin@globaltaskapp.local
+      PGADMIN_DEFAULT_PASSWORD: Admin123!
+    ports:
+      - "5050:80"
     depends_on:
       db:
         condition: service_healthy
 
+  web:
+    build: .
+    image: globaltaskapp:latest
+    container_name: globaltaskapp-web
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=db;Database=globaldb;Username=admin;Password=ROOT
+      AllowedOrigins__0: http://localhost:8080
+      AllowedOrigins__1: https://localhost:7030
+      AllowedOrigins__2: https://localhost:8443
+      App__EnableHttpsRedirection: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:8080/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
 volumes:
   db_data:
-  dp_keys:

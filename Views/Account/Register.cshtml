@@ -1,12 +1,13 @@
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = Localizer["Register"];
 }
 
-<div class="row justify-content-center mt-5">
-    <div class="col-md-6 col-lg-4">
-        <div class="card shadow-sm rounded-3">
-            <div class="card-body p-4">
-                <h3 class="text-center mb-4"><i class="fas fa-user-plus me-2"></i>Register</h3>
+<div class="auth-shell">
+    <div class="text-center mb-4">
+        <span class="badge rounded-pill text-bg-light mb-3">Create Account</span>
+        <h1 class="auth-heading mb-2"><i class="fas fa-user-plus me-2"></i>@Localizer["Register"]</h1>
+        <p class="floating-note mb-0">Start with a secure account and sync your work through PostgreSQL-backed storage.</p>
+    </div>
                 
                 @if (!ViewData.ModelState.IsValid)
                 {
@@ -23,20 +24,17 @@
                     </div>
                 }
 
-                <form method="post" asp-action="Register">
-                    @Html.AntiForgeryToken()
-                    <div class="mb-3">
-                        <label class="form-label">Email address</label>
-                        <input type="email" name="email" class="form-control" required />
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Password</label>
-                        <input type="password" name="password" class="form-control" required minlength="8" />
-                        <div class="form-text">Requires 8+ chars, upper, lower, number, and symbol.</div>
-                    </div>
-                    <button type="submit" class="btn btn-success w-100">Register</button>
-                </form>
-            </div>
+    <form method="post" asp-action="Register" class="glass-panel p-4">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label class="form-label">@Localizer["EmailAddress"]</label>
+            <input type="email" name="email" class="form-control form-control-lg" required />
         </div>
-    </div>
+        <div class="mb-4">
+            <label class="form-label">@Localizer["Password"]</label>
+            <input type="password" name="password" class="form-control form-control-lg" required minlength="8" />
+            <div class="form-text">@Localizer["PasswordHint"]</div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 btn-lg">@Localizer["Register"]</button>
+    </form>
 </div>

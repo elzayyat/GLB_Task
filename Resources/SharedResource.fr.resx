@@ -1,138 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Home" xml:space="preserve">
-    <value>Accueil</value>
-  </data>
-  <data name="MyTasks" xml:space="preserve">
-    <value>Mes Tâches</value>
-  </data>
-  <data name="Login" xml:space="preserve">
-    <value>Connexion</value>
-  </data>
-  <data name="Register" xml:space="preserve">
-    <value>S'inscrire</value>
-  </data>
-  <data name="Logout" xml:space="preserve">
-    <value>Déconnexion</value>
-  </data>
-  <data name="Welcome" xml:space="preserve">
-    <value>Bienvenue sur Global Task App</value>
-  </data>
-  <data name="CreateTask" xml:space="preserve">
-    <value>Créer une tâche</value>
-  </data>
-  <data name="EditTask" xml:space="preserve">
-    <value>Modifier la tâche</value>
-  </data>
-  <data name="ExportCSV" xml:space="preserve">
-    <value>Exporter CSV</value>
-  </data>
-  <data name="Title" xml:space="preserve">
-    <value>Titre</value>
-  </data>
-  <data name="Description" xml:space="preserve">
-    <value>Description</value>
-  </data>
-  <data name="Priority" xml:space="preserve">
-    <value>Priorité</value>
-  </data>
-  <data name="Category" xml:space="preserve">
-    <value>Catégorie</value>
-  </data>
-  <data name="DueDate" xml:space="preserve">
-    <value>Date d'échéance</value>
-  </data>
-  <data name="Tags" xml:space="preserve">
-    <value>Mots clés</value>
-  </data>
-  <data name="Progress" xml:space="preserve">
-    <value>Progrès</value>
-  </data>
-  <data name="SearchPlaceholder" xml:space="preserve">
-    <value>Rechercher des tâches...</value>
-  </data>
-  <data name="AllStatuses" xml:space="preserve">
-    <value>Tous les statuts</value>
-  </data>
-  <data name="Active" xml:space="preserve">
-    <value>Actif</value>
-  </data>
-  <data name="Completed" xml:space="preserve">
-    <value>Terminé</value>
-  </data>
-  <data name="AllCategories" xml:space="preserve">
-    <value>Toutes catégories</value>
-  </data>
-  <data name="Newest" xml:space="preserve">
-    <value>Le plus récent</value>
-  </data>
-  <data name="Oldest" xml:space="preserve">
-    <value>Le plus ancien</value>
-  </data>
-  <data name="HighestPriority" xml:space="preserve">
-    <value>Priorité la plus élevée</value>
-  </data>
-  <data name="SaveTask" xml:space="preserve">
-    <value>Enregistrer la tâche</value>
-  </data>
-  <data name="UpdateTask" xml:space="preserve">
-    <value>Mettre à jour la tâche</value>
-  </data>
-  <data name="BackToTasks" xml:space="preserve">
-    <value>Retour aux tâches</value>
-  </data>
-  <data name="TotalTasks" xml:space="preserve">
-    <value>Total des tâches</value>
-  </data>
-  <data name="ActiveTasks" xml:space="preserve">
-    <value>Tâches actives</value>
-  </data>
-  <data name="CompletedTasks" xml:space="preserve">
-    <value>Tâches terminées</value>
-  </data>
-  <data name="General" xml:space="preserve">
-    <value>Général</value>
-  </data>
-  <data name="Work" xml:space="preserve">
-    <value>Travail</value>
-  </data>
-  <data name="Personal" xml:space="preserve">
-    <value>Personnel</value>
-  </data>
-  <data name="Health" xml:space="preserve">
-    <value>Santé</value>
-  </data>
-  <data name="High" xml:space="preserve">
-    <value>Haute</value>
-  </data>
-  <data name="Medium" xml:space="preserve">
-    <value>Moyenne</value>
-  </data>
-  <data name="Low" xml:space="preserve">
-    <value>Basse</value>
-  </data>
-  <data name="Search" xml:space="preserve">
-    <value>Recherche</value>
-  </data>
-  <data name="MarkActive" xml:space="preserve">
-    <value>Marquer actif</value>
-  </data>
-  <data name="MarkComplete" xml:space="preserve">
-    <value>Marquer terminé</value>
-  </data>
-  <data name="DeleteConfirmation" xml:space="preserve">
-    <value>Êtes-vous sûr de vouloir supprimer cette tâche ? Cette action est irréversible.</value>
-  </data>
-  <data name="ClearCompleted" xml:space="preserve">
-    <value>Effacer terminées</value>
-  </data>
-  <data name="Clone" xml:space="preserve">
-    <value>Cloner</value>
-  </data>
-  <data name="HighestProgress" xml:space="preserve">
-    <value>Progrès le plus élevé</value>
-  </data>
-  <data name="LowestProgress" xml:space="preserve">
-    <value>Progrès le plus bas</value>
-  </data>
+  <data name="AppName" xml:space="preserve"><value>Application Globale de Tâches</value></data>
+  <data name="Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="ThemeToggle" xml:space="preserve"><value>Changer le thème</value></data>
+  <data name="Greeting" xml:space="preserve"><value>Bonjour, {0} !</value></data>
+  <data name="Home" xml:space="preserve"><value>Accueil</value></data>
+  <data name="MyTasks" xml:space="preserve"><value>Mes tâches</value></data>
+  <data name="Login" xml:space="preserve"><value>Connexion</value></data>
+  <data name="Register" xml:space="preserve"><value>Inscription</value></data>
+  <data name="Logout" xml:space="preserve"><value>Déconnexion</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Bienvenue sur l'application globale de tâches</value></data>
+  <data name="GlobalClock" xml:space="preserve"><value>Horloge mondiale avec changement de fuseau en direct</value></data>
+  <data name="SelectRegion" xml:space="preserve"><value>Sélectionnez un pays ou une ville pour changer l'heure instantanément.</value></data>
+  <data name="CurrentDate" xml:space="preserve"><value>Date actuelle</value></data>
+  <data name="TimeZone" xml:space="preserve"><value>Fuseau horaire</value></data>
+  <data name="QuickCities" xml:space="preserve"><value>Villes de comparaison rapide</value></data>
+  <data name="DashboardAnalytics" xml:space="preserve"><value>Analyse de votre tableau de bord</value></data>
+  <data name="ManageMyTasks" xml:space="preserve"><value>Gérer mes tâches</value></data>
+  <data name="LoginPrompt" xml:space="preserve"><value>Veuillez</value></data>
+  <data name="Or" xml:space="preserve"><value>ou</value></data>
+  <data name="ToManageTasks" xml:space="preserve"><value>pour gérer vos tâches personnelles.</value></data>
+  <data name="CreateTask" xml:space="preserve"><value>Créer une tâche</value></data>
+  <data name="EditTask" xml:space="preserve"><value>Modifier la tâche</value></data>
+  <data name="ExportCSV" xml:space="preserve"><value>Exporter CSV</value></data>
+  <data name="Title" xml:space="preserve"><value>Titre</value></data>
+  <data name="Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Priority" xml:space="preserve"><value>Priorité</value></data>
+  <data name="Category" xml:space="preserve"><value>Catégorie</value></data>
+  <data name="DueDate" xml:space="preserve"><value>Date d'échéance</value></data>
+  <data name="Tags" xml:space="preserve"><value>Étiquettes</value></data>
+  <data name="TagsPlaceholder" xml:space="preserve"><value>étiquettes séparées par des virgules</value></data>
+  <data name="TagsHint" xml:space="preserve"><value>Exemple : réunion, urgent, design</value></data>
+  <data name="Progress" xml:space="preserve"><value>Progression</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Rechercher des tâches...</value></data>
+  <data name="AllStatuses" xml:space="preserve"><value>Tous les statuts</value></data>
+  <data name="Active" xml:space="preserve"><value>Actives</value></data>
+  <data name="Completed" xml:space="preserve"><value>Terminées</value></data>
+  <data name="AllCategories" xml:space="preserve"><value>Toutes les catégories</value></data>
+  <data name="Newest" xml:space="preserve"><value>Plus récentes</value></data>
+  <data name="Oldest" xml:space="preserve"><value>Plus anciennes</value></data>
+  <data name="HighestPriority" xml:space="preserve"><value>Priorité la plus élevée</value></data>
+  <data name="SaveTask" xml:space="preserve"><value>Enregistrer la tâche</value></data>
+  <data name="UpdateTask" xml:space="preserve"><value>Mettre à jour la tâche</value></data>
+  <data name="BackToTasks" xml:space="preserve"><value>Retour aux tâches</value></data>
+  <data name="TotalTasks" xml:space="preserve"><value>Total des tâches</value></data>
+  <data name="ActiveTasks" xml:space="preserve"><value>Tâches actives</value></data>
+  <data name="CompletedTasks" xml:space="preserve"><value>Tâches terminées</value></data>
+  <data name="HighPriorityTasks" xml:space="preserve"><value>Tâches prioritaires</value></data>
+  <data name="General" xml:space="preserve"><value>Général</value></data>
+  <data name="Work" xml:space="preserve"><value>Travail</value></data>
+  <data name="Personal" xml:space="preserve"><value>Personnel</value></data>
+  <data name="Health" xml:space="preserve"><value>Santé</value></data>
+  <data name="High" xml:space="preserve"><value>Haute</value></data>
+  <data name="Medium" xml:space="preserve"><value>Moyenne</value></data>
+  <data name="Low" xml:space="preserve"><value>Basse</value></data>
+  <data name="Search" xml:space="preserve"><value>Recherche</value></data>
+  <data name="MarkActive" xml:space="preserve"><value>Marquer active</value></data>
+  <data name="MarkComplete" xml:space="preserve"><value>Marquer terminée</value></data>
+  <data name="DeleteConfirmation" xml:space="preserve"><value>Êtes-vous sûr de vouloir supprimer cette tâche ? Cette action est irréversible.</value></data>
+  <data name="ClearCompleted" xml:space="preserve"><value>Supprimer les terminées</value></data>
+  <data name="Clone" xml:space="preserve"><value>Cloner</value></data>
+  <data name="HighestProgress" xml:space="preserve"><value>Progression la plus élevée</value></data>
+  <data name="LowestProgress" xml:space="preserve"><value>Progression la plus faible</value></data>
+  <data name="NoTasksFound" xml:space="preserve"><value>Aucune tâche trouvée.</value></data>
+  <data name="Delete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="EmailAddress" xml:space="preserve"><value>Adresse e-mail</value></data>
+  <data name="Password" xml:space="preserve"><value>Mot de passe</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>Se souvenir de moi</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>Au moins 8 caractères avec majuscule, minuscule, chiffre et symbole.</value></data>
 </root>

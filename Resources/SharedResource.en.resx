@@ -1,138 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Home" xml:space="preserve">
-    <value>Home</value>
-  </data>
-  <data name="MyTasks" xml:space="preserve">
-    <value>My Tasks</value>
-  </data>
-  <data name="Login" xml:space="preserve">
-    <value>Login</value>
-  </data>
-  <data name="Register" xml:space="preserve">
-    <value>Register</value>
-  </data>
-  <data name="Logout" xml:space="preserve">
-    <value>Logout</value>
-  </data>
-  <data name="Welcome" xml:space="preserve">
-    <value>Welcome to Global Task App</value>
-  </data>
-  <data name="CreateTask" xml:space="preserve">
-    <value>Create Task</value>
-  </data>
-  <data name="EditTask" xml:space="preserve">
-    <value>Edit Task</value>
-  </data>
-  <data name="ExportCSV" xml:space="preserve">
-    <value>Export CSV</value>
-  </data>
-  <data name="Title" xml:space="preserve">
-    <value>Title</value>
-  </data>
-  <data name="Description" xml:space="preserve">
-    <value>Description</value>
-  </data>
-  <data name="Priority" xml:space="preserve">
-    <value>Priority</value>
-  </data>
-  <data name="Category" xml:space="preserve">
-    <value>Category</value>
-  </data>
-  <data name="DueDate" xml:space="preserve">
-    <value>Due Date</value>
-  </data>
-  <data name="Tags" xml:space="preserve">
-    <value>Tags</value>
-  </data>
-  <data name="Progress" xml:space="preserve">
-    <value>Progress</value>
-  </data>
-  <data name="SearchPlaceholder" xml:space="preserve">
-    <value>Search tasks...</value>
-  </data>
-  <data name="AllStatuses" xml:space="preserve">
-    <value>All Statuses</value>
-  </data>
-  <data name="Active" xml:space="preserve">
-    <value>Active</value>
-  </data>
-  <data name="Completed" xml:space="preserve">
-    <value>Completed</value>
-  </data>
-  <data name="AllCategories" xml:space="preserve">
-    <value>All Categories</value>
-  </data>
-  <data name="Newest" xml:space="preserve">
-    <value>Newest</value>
-  </data>
-  <data name="Oldest" xml:space="preserve">
-    <value>Oldest</value>
-  </data>
-  <data name="HighestPriority" xml:space="preserve">
-    <value>Highest Priority</value>
-  </data>
-  <data name="SaveTask" xml:space="preserve">
-    <value>Save Task</value>
-  </data>
-  <data name="UpdateTask" xml:space="preserve">
-    <value>Update Task</value>
-  </data>
-  <data name="BackToTasks" xml:space="preserve">
-    <value>Back to Tasks</value>
-  </data>
-  <data name="TotalTasks" xml:space="preserve">
-    <value>Total Tasks</value>
-  </data>
-  <data name="ActiveTasks" xml:space="preserve">
-    <value>Active Tasks</value>
-  </data>
-  <data name="CompletedTasks" xml:space="preserve">
-    <value>Completed Tasks</value>
-  </data>
-  <data name="General" xml:space="preserve">
-    <value>General</value>
-  </data>
-  <data name="Work" xml:space="preserve">
-    <value>Work</value>
-  </data>
-  <data name="Personal" xml:space="preserve">
-    <value>Personal</value>
-  </data>
-  <data name="Health" xml:space="preserve">
-    <value>Health</value>
-  </data>
-  <data name="High" xml:space="preserve">
-    <value>High</value>
-  </data>
-  <data name="Medium" xml:space="preserve">
-    <value>Medium</value>
-  </data>
-  <data name="Low" xml:space="preserve">
-    <value>Low</value>
-  </data>
-  <data name="Search" xml:space="preserve">
-    <value>Search</value>
-  </data>
-  <data name="MarkActive" xml:space="preserve">
-    <value>Mark Active</value>
-  </data>
-  <data name="MarkComplete" xml:space="preserve">
-    <value>Mark Complete</value>
-  </data>
-  <data name="DeleteConfirmation" xml:space="preserve">
-    <value>Are you sure you want to delete this task? This action cannot be undone.</value>
-  </data>
-  <data name="ClearCompleted" xml:space="preserve">
-    <value>Clear Completed</value>
-  </data>
-  <data name="Clone" xml:space="preserve">
-    <value>Clone</value>
-  </data>
-  <data name="HighestProgress" xml:space="preserve">
-    <value>Highest Progress</value>
-  </data>
-  <data name="LowestProgress" xml:space="preserve">
-    <value>Lowest Progress</value>
-  </data>
+  <data name="AppName" xml:space="preserve"><value>Global Task App</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="ThemeToggle" xml:space="preserve"><value>Toggle theme</value></data>
+  <data name="Greeting" xml:space="preserve"><value>Hello, {0}!</value></data>
+  <data name="Home" xml:space="preserve"><value>Home</value></data>
+  <data name="MyTasks" xml:space="preserve"><value>My Tasks</value></data>
+  <data name="Login" xml:space="preserve"><value>Login</value></data>
+  <data name="Register" xml:space="preserve"><value>Register</value></data>
+  <data name="Logout" xml:space="preserve"><value>Logout</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Welcome to Global Task App</value></data>
+  <data name="GlobalClock" xml:space="preserve"><value>Global clock with live timezone switching</value></data>
+  <data name="SelectRegion" xml:space="preserve"><value>Select a country or city to change the clock instantly.</value></data>
+  <data name="CurrentDate" xml:space="preserve"><value>Current date</value></data>
+  <data name="TimeZone" xml:space="preserve"><value>Time zone</value></data>
+  <data name="QuickCities" xml:space="preserve"><value>Quick comparison cities</value></data>
+  <data name="DashboardAnalytics" xml:space="preserve"><value>Your dashboard analytics</value></data>
+  <data name="ManageMyTasks" xml:space="preserve"><value>Manage My Tasks</value></data>
+  <data name="LoginPrompt" xml:space="preserve"><value>Please</value></data>
+  <data name="Or" xml:space="preserve"><value>or</value></data>
+  <data name="ToManageTasks" xml:space="preserve"><value>to manage your personal tasks.</value></data>
+  <data name="CreateTask" xml:space="preserve"><value>Create Task</value></data>
+  <data name="EditTask" xml:space="preserve"><value>Edit Task</value></data>
+  <data name="ExportCSV" xml:space="preserve"><value>Export CSV</value></data>
+  <data name="Title" xml:space="preserve"><value>Title</value></data>
+  <data name="Description" xml:space="preserve"><value>Description</value></data>
+  <data name="Priority" xml:space="preserve"><value>Priority</value></data>
+  <data name="Category" xml:space="preserve"><value>Category</value></data>
+  <data name="DueDate" xml:space="preserve"><value>Due Date</value></data>
+  <data name="Tags" xml:space="preserve"><value>Tags</value></data>
+  <data name="TagsPlaceholder" xml:space="preserve"><value>comma, separated, tags</value></data>
+  <data name="TagsHint" xml:space="preserve"><value>Example: meeting, urgent, design</value></data>
+  <data name="Progress" xml:space="preserve"><value>Progress</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Search tasks...</value></data>
+  <data name="AllStatuses" xml:space="preserve"><value>All Statuses</value></data>
+  <data name="Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="AllCategories" xml:space="preserve"><value>All Categories</value></data>
+  <data name="Newest" xml:space="preserve"><value>Newest</value></data>
+  <data name="Oldest" xml:space="preserve"><value>Oldest</value></data>
+  <data name="HighestPriority" xml:space="preserve"><value>Highest Priority</value></data>
+  <data name="SaveTask" xml:space="preserve"><value>Save Task</value></data>
+  <data name="UpdateTask" xml:space="preserve"><value>Update Task</value></data>
+  <data name="BackToTasks" xml:space="preserve"><value>Back to Tasks</value></data>
+  <data name="TotalTasks" xml:space="preserve"><value>Total Tasks</value></data>
+  <data name="ActiveTasks" xml:space="preserve"><value>Active Tasks</value></data>
+  <data name="CompletedTasks" xml:space="preserve"><value>Completed Tasks</value></data>
+  <data name="HighPriorityTasks" xml:space="preserve"><value>High Priority</value></data>
+  <data name="General" xml:space="preserve"><value>General</value></data>
+  <data name="Work" xml:space="preserve"><value>Work</value></data>
+  <data name="Personal" xml:space="preserve"><value>Personal</value></data>
+  <data name="Health" xml:space="preserve"><value>Health</value></data>
+  <data name="High" xml:space="preserve"><value>High</value></data>
+  <data name="Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Low" xml:space="preserve"><value>Low</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="MarkActive" xml:space="preserve"><value>Mark Active</value></data>
+  <data name="MarkComplete" xml:space="preserve"><value>Mark Complete</value></data>
+  <data name="DeleteConfirmation" xml:space="preserve"><value>Are you sure you want to delete this task? This action cannot be undone.</value></data>
+  <data name="ClearCompleted" xml:space="preserve"><value>Clear Completed</value></data>
+  <data name="Clone" xml:space="preserve"><value>Clone</value></data>
+  <data name="HighestProgress" xml:space="preserve"><value>Highest Progress</value></data>
+  <data name="LowestProgress" xml:space="preserve"><value>Lowest Progress</value></data>
+  <data name="NoTasksFound" xml:space="preserve"><value>No tasks found.</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="EmailAddress" xml:space="preserve"><value>Email address</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>Remember me</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>Requires 8+ chars, upper, lower, number, and symbol.</value></data>
 </root>

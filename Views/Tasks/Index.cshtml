@@ -4,7 +4,7 @@
     ViewData["Title"] = Localizer["MyTasks"];
 }
 
-<div class="mt-4 p-4 bg-white rounded-3 shadow-sm">
+<div class="task-shell mt-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-4">
         <h3 class="mb-3 mb-md-0"><i class="fas fa-tasks me-2"></i>@Localizer["MyTasks"]</h3>
         <div class="d-flex flex-wrap gap-2">
@@ -20,7 +20,7 @@
     @* Statistics Dashboard *@
     <div class="row mb-4">
         <div class="col-md-4">
-            <div class="card bg-primary text-white shadow-sm text-center">
+            <div class="metric-card metric-primary text-center h-100">
                 <div class="card-body">
                     <h6 class="card-title">@Localizer["TotalTasks"]</h6>
                     <h2 class="mb-0 fw-bold">@ViewBag.TotalTasks</h2>
@@ -28,7 +28,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card bg-success text-white shadow-sm text-center">
+            <div class="metric-card metric-success text-center h-100">
                 <div class="card-body">
                     <h6 class="card-title">@Localizer["ActiveTasks"]</h6>
                     <h2 class="mb-0 fw-bold">@ViewBag.ActiveTasks</h2>
@@ -36,7 +36,7 @@
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card bg-secondary text-white shadow-sm text-center">
+            <div class="metric-card metric-slate text-center h-100">
                 <div class="card-body">
                     <h6 class="card-title">@Localizer["CompletedTasks"]</h6>
                     <h2 class="mb-0 fw-bold">@ViewBag.CompletedTasks</h2>
@@ -84,14 +84,14 @@
 
     @if (!Model.Any())
     {
-        <div class="alert alert-info text-center">No tasks found.</div>
+        <div class="alert alert-info text-center">@Localizer["NoTasksFound"]</div>
     }
     else
     {
         <ul class="list-group text-start shadow-sm">
             @foreach (var item in Model)
             {
-                <li class="list-group-item hover-shadow transition-all p-3 @(item.IsCompleted ? "bg-light" : "")">
+                <li class="list-group-item hover-shadow transition-all p-3 task-card @(item.IsCompleted ? "bg-light" : "")">
                     <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mb-2">
                         <div class="mb-2 mb-md-0 w-100">
                             <h5 class="@(item.IsCompleted ? "text-decoration-line-through text-muted" : "") mb-1 d-flex align-items-center">
@@ -128,7 +128,7 @@
                                 }
                             </div>
                         </div>
-                        <div class="d-flex gap-2 ms-md-3">
+                        <div class="d-flex gap-2 ms-md-3 task-actions">
                             <form asp-action="Toggle" method="post" class="m-0">
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="id" value="@item.Id" />
@@ -145,7 +145,7 @@
                             <form asp-action="Delete" method="post" class="m-0" onsubmit="return confirm('@Localizer["DeleteConfirmation"]');">
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="id" value="@item.Id" />
-                                <button type="submit" class="btn btn-sm btn-danger" title="Delete"><i class="fas fa-trash"></i></button>
+                                <button type="submit" class="btn btn-sm btn-danger" title="@Localizer["Delete"]"><i class="fas fa-trash"></i></button>
                             </form>
                         </div>
                     </div>

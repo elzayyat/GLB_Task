@@ -1,31 +1,295 @@
+:root {
+  --app-bg: #f4f7fb;
+  --app-panel: rgba(255, 255, 255, 0.82);
+  --app-border: rgba(15, 23, 42, 0.08);
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+  --app-primary: #0f766e;
+  --app-primary-strong: #115e59;
+  --app-accent: #f59e0b;
+  --app-danger: #dc2626;
+  --app-shadow: 0 25px 60px rgba(15, 23, 42, 0.08);
+}
+
+[data-bs-theme="dark"] {
+  --app-bg: #0f172a;
+  --app-panel: rgba(15, 23, 42, 0.78);
+  --app-border: rgba(148, 163, 184, 0.18);
+  --app-text: #e2e8f0;
+  --app-muted: #94a3b8;
+  --app-primary: #2dd4bf;
+  --app-primary-strong: #14b8a6;
+  --app-accent: #fbbf24;
+  --app-shadow: 0 25px 60px rgba(2, 6, 23, 0.32);
+}
+
 html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
+  font-size: 15px;
   min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Outfit", sans-serif;
+  color: var(--app-text);
+  background: var(--app-bg);
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+a {
+  color: var(--app-primary);
+  text-decoration: none;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+a:hover {
+  color: var(--app-primary-strong);
+}
+
+.app-shell {
+  position: relative;
+}
+
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.14), transparent 24%),
+    linear-gradient(180deg, rgba(255,255,255,0.45), transparent 24%);
+}
+
+[data-bs-theme="dark"] .app-background {
+  background:
+    radial-gradient(circle at top left, rgba(45, 212, 191, 0.15), transparent 28%),
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.1), transparent 24%),
+    linear-gradient(180deg, rgba(15,23,42,0.38), transparent 24%);
+}
+
+.app-header,
+.app-footer,
+.glass-panel,
+.task-shell,
+.auth-shell,
+.hero-panel {
+  backdrop-filter: blur(18px);
+}
+
+.app-header .navbar,
+.app-footer,
+.glass-panel,
+.task-shell,
+.auth-shell,
+.hero-panel {
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--app-shadow);
+}
+
+.app-header .navbar,
+.app-footer {
+  margin: 1rem auto 0;
+  border-radius: 24px;
+}
+
+.app-content {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 16px;
+  color: white;
+  background: linear-gradient(135deg, var(--app-primary), #2563eb);
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.18);
+}
+
+.nav-link {
+  color: var(--app-muted);
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--app-text);
+}
+
+.glass-chip,
+.btn-ghost,
+.language-select {
+  border-radius: 999px;
+}
+
+.glass-chip {
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  color: var(--app-text);
+  background: rgba(255,255,255,0.7);
+  border: 1px solid var(--app-border);
+}
+
+[data-bs-theme="dark"] .glass-chip {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.btn-ghost {
+  border: 1px solid var(--app-border);
+  color: var(--app-text);
+  background: transparent;
+}
+
+.btn-primary {
+  border-color: var(--app-primary);
+  background: var(--app-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  border-color: var(--app-primary-strong);
+  background: var(--app-primary-strong);
+}
+
+.form-control,
+.form-select,
+.form-range {
+  border-color: rgba(100, 116, 139, 0.25);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: rgba(15, 118, 110, 0.45);
+  box-shadow: 0 0 0 0.2rem rgba(15, 118, 110, 0.12);
+}
+
+.hero-panel,
+.task-shell,
+.auth-shell,
+.glass-panel {
+  border-radius: 28px;
+}
+
+.hero-panel {
+  overflow: hidden;
+  padding: 2rem;
+}
+
+.hero-highlight {
+  background: linear-gradient(135deg, #0f766e, #2563eb);
+  color: white;
+}
+
+.hero-stat {
+  border-radius: 20px;
+  padding: 1rem;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.18);
+}
+
+.quick-city {
+  border-radius: 20px;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--app-border);
+  background: rgba(255,255,255,0.55);
+}
+
+[data-bs-theme="dark"] .quick-city {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.task-shell,
+.auth-shell {
+  padding: 1.5rem;
+}
+
+.metric-card {
+  border-radius: 22px;
+  padding: 1.25rem;
+  color: white;
+  border: 0;
+}
+
+.metric-primary {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+}
+
+.metric-success {
+  background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.metric-slate {
+  background: linear-gradient(135deg, #475569, #64748b);
+}
+
+.metric-danger {
+  background: linear-gradient(135deg, #dc2626, #f97316);
+}
+
+.task-card {
+  border-radius: 22px;
+  border: 1px solid var(--app-border);
+  background: rgba(255,255,255,0.72);
+}
+
+[data-bs-theme="dark"] .task-card {
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.task-actions .btn {
+  border-radius: 14px;
+}
+
+.muted-copy {
+  color: var(--app-muted);
+}
+
+.auth-shell {
+  max-width: 520px;
+  margin: 2rem auto 0;
+}
+
+.auth-heading {
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+.floating-note {
+  color: var(--app-muted);
+  font-size: 0.95rem;
+}
+
+.footer {
+  position: static;
+}
+
+@media (max-width: 991.98px) {
+  .app-header .navbar,
+  .app-footer {
+    border-radius: 20px;
+  }
+
+  .hero-panel,
+  .task-shell,
+  .auth-shell {
+    padding: 1.25rem;
+  }
 }

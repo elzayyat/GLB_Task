@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <data name="AppName" xml:space="preserve"><value>Aplicación Global de Tareas</value></data>
+  <data name="Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="ThemeToggle" xml:space="preserve"><value>Cambiar tema</value></data>
+  <data name="Greeting" xml:space="preserve"><value>Hola, {0}!</value></data>
+  <data name="Home" xml:space="preserve"><value>Inicio</value></data>
+  <data name="MyTasks" xml:space="preserve"><value>Mis tareas</value></data>
+  <data name="Login" xml:space="preserve"><value>Iniciar sesión</value></data>
+  <data name="Register" xml:space="preserve"><value>Registrarse</value></data>
+  <data name="Logout" xml:space="preserve"><value>Cerrar sesión</value></data>
+  <data name="Welcome" xml:space="preserve"><value>Bienvenido a la aplicación global de tareas</value></data>
+  <data name="GlobalClock" xml:space="preserve"><value>Reloj mundial con cambio de zona horaria en vivo</value></data>
+  <data name="SelectRegion" xml:space="preserve"><value>Selecciona un país o ciudad para cambiar la hora al instante.</value></data>
+  <data name="CurrentDate" xml:space="preserve"><value>Fecha actual</value></data>
+  <data name="TimeZone" xml:space="preserve"><value>Zona horaria</value></data>
+  <data name="QuickCities" xml:space="preserve"><value>Ciudades de comparación rápida</value></data>
+  <data name="DashboardAnalytics" xml:space="preserve"><value>Analítica de tu panel</value></data>
+  <data name="ManageMyTasks" xml:space="preserve"><value>Gestionar mis tareas</value></data>
+  <data name="LoginPrompt" xml:space="preserve"><value>Por favor</value></data>
+  <data name="Or" xml:space="preserve"><value>o</value></data>
+  <data name="ToManageTasks" xml:space="preserve"><value>para administrar tus tareas personales.</value></data>
+  <data name="CreateTask" xml:space="preserve"><value>Crear tarea</value></data>
+  <data name="EditTask" xml:space="preserve"><value>Editar tarea</value></data>
+  <data name="ExportCSV" xml:space="preserve"><value>Exportar CSV</value></data>
+  <data name="Title" xml:space="preserve"><value>Título</value></data>
+  <data name="Description" xml:space="preserve"><value>Descripción</value></data>
+  <data name="Priority" xml:space="preserve"><value>Prioridad</value></data>
+  <data name="Category" xml:space="preserve"><value>Categoría</value></data>
+  <data name="DueDate" xml:space="preserve"><value>Fecha límite</value></data>
+  <data name="Tags" xml:space="preserve"><value>Etiquetas</value></data>
+  <data name="TagsPlaceholder" xml:space="preserve"><value>etiquetas separadas por comas</value></data>
+  <data name="TagsHint" xml:space="preserve"><value>Ejemplo: reunión, urgente, diseño</value></data>
+  <data name="Progress" xml:space="preserve"><value>Progreso</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Buscar tareas...</value></data>
+  <data name="AllStatuses" xml:space="preserve"><value>Todos los estados</value></data>
+  <data name="Active" xml:space="preserve"><value>Activas</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completadas</value></data>
+  <data name="AllCategories" xml:space="preserve"><value>Todas las categorías</value></data>
+  <data name="Newest" xml:space="preserve"><value>Más nuevas</value></data>
+  <data name="Oldest" xml:space="preserve"><value>Más antiguas</value></data>
+  <data name="HighestPriority" xml:space="preserve"><value>Mayor prioridad</value></data>
+  <data name="SaveTask" xml:space="preserve"><value>Guardar tarea</value></data>
+  <data name="UpdateTask" xml:space="preserve"><value>Actualizar tarea</value></data>
+  <data name="BackToTasks" xml:space="preserve"><value>Volver a tareas</value></data>
+  <data name="TotalTasks" xml:space="preserve"><value>Total de tareas</value></data>
+  <data name="ActiveTasks" xml:space="preserve"><value>Tareas activas</value></data>
+  <data name="CompletedTasks" xml:space="preserve"><value>Tareas completadas</value></data>
+  <data name="HighPriorityTasks" xml:space="preserve"><value>Tareas de alta prioridad</value></data>
+  <data name="General" xml:space="preserve"><value>General</value></data>
+  <data name="Work" xml:space="preserve"><value>Trabajo</value></data>
+  <data name="Personal" xml:space="preserve"><value>Personal</value></data>
+  <data name="Health" xml:space="preserve"><value>Salud</value></data>
+  <data name="High" xml:space="preserve"><value>Alta</value></data>
+  <data name="Medium" xml:space="preserve"><value>Media</value></data>
+  <data name="Low" xml:space="preserve"><value>Baja</value></data>
+  <data name="Search" xml:space="preserve"><value>Buscar</value></data>
+  <data name="MarkActive" xml:space="preserve"><value>Marcar activa</value></data>
+  <data name="MarkComplete" xml:space="preserve"><value>Marcar completada</value></data>
+  <data name="DeleteConfirmation" xml:space="preserve"><value>¿Seguro que quieres eliminar esta tarea? Esta acción no se puede deshacer.</value></data>
+  <data name="ClearCompleted" xml:space="preserve"><value>Limpiar completadas</value></data>
+  <data name="Clone" xml:space="preserve"><value>Clonar</value></data>
+  <data name="HighestProgress" xml:space="preserve"><value>Mayor progreso</value></data>
+  <data name="LowestProgress" xml:space="preserve"><value>Menor progreso</value></data>
+  <data name="NoTasksFound" xml:space="preserve"><value>No se encontraron tareas.</value></data>
+  <data name="Delete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="EmailAddress" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="Password" xml:space="preserve"><value>Contraseña</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>Recuérdame</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>Requiere 8+ caracteres, mayúscula, minúscula, número y símbolo.</value></data>
+</root>

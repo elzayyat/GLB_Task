@@ -1,115 +1,179 @@
-@using Microsoft.AspNetCore.Mvc.Localization
-@inject IViewLocalizer Localizer
-
 @{
     ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4 fw-bold mb-4 shadow-sm p-3 rounded-3 bg-white">@Localizer["Welcome"]</h1>
-    
-    <div class="row mt-4 justify-content-center">
-        <div class="col-12 col-md-4 mb-3">
-            <div class="card bg-primary text-white p-4 rounded-3 shadow-sm hover-shadow transition-all">
-                <h5><i class="fas fa-clock me-2"></i>Cairo (EET)</h5>
-                <h3 id="clock-cairo" class="mb-0 fw-bold">--:--:--</h3>
-                <small id="date-cairo" class="text-light">---</small>
+<section class="hero-panel mb-4">
+    <div class="row g-4 align-items-stretch">
+        <div class="col-12 col-xl-7">
+            <div class="hero-panel hero-highlight h-100">
+                <div class="d-flex flex-column flex-lg-row justify-content-between gap-4">
+                    <div>
+                        <span class="badge rounded-pill text-bg-light text-dark mb-3">Global Workflow</span>
+                        <h1 class="display-5 fw-bold mb-3">@Localizer["Welcome"]</h1>
+                        <p class="mb-4 opacity-75">@Localizer["GlobalClock"]</p>
+                    </div>
+                    <div class="w-100" style="max-width: 22rem;">
+                        <label class="form-label fw-semibold">@Localizer["SelectRegion"]</label>
+                        <select id="timezone-select" class="form-select form-select-lg mb-4">
+                            <option value="Africa/Cairo" data-label="Egypt - Cairo">Egypt - Cairo</option>
+                            <option value="Asia/Riyadh" data-label="Saudi Arabia - Riyadh">Saudi Arabia - Riyadh</option>
+                            <option value="Asia/Dubai" data-label="UAE - Dubai">UAE - Dubai</option>
+                            <option value="Europe/Paris" data-label="France - Paris">France - Paris</option>
+                            <option value="Europe/London" data-label="United Kingdom - London">United Kingdom - London</option>
+                            <option value="America/New_York" data-label="USA - New York">USA - New York</option>
+                            <option value="America/Toronto" data-label="Canada - Toronto">Canada - Toronto</option>
+                            <option value="Asia/Tokyo" data-label="Japan - Tokyo">Japan - Tokyo</option>
+                            <option value="Australia/Sydney" data-label="Australia - Sydney">Australia - Sydney</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="display-2 fw-bold lh-1 mb-2" id="selected-clock">--:--:--</div>
+                <div class="fs-4 fw-semibold mb-3" id="selected-location">Egypt - Cairo</div>
+
+                <div class="row g-3 mt-2">
+                    <div class="col-md-6">
+                        <div class="hero-stat">
+                            <div class="small text-uppercase opacity-75 mb-1">@Localizer["CurrentDate"]</div>
+                            <div class="fw-semibold" id="selected-date">---</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="hero-stat">
+                            <div class="small text-uppercase opacity-75 mb-1">@Localizer["TimeZone"]</div>
+                            <div class="fw-semibold" id="selected-timezone">Africa/Cairo</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="col-12 col-md-4 mb-3">
-            <div class="card bg-success text-white p-4 rounded-3 shadow-sm hover-shadow transition-all">
-                <h5><i class="fas fa-clock me-2"></i>London (GMT)</h5>
-                <h3 id="clock-london" class="mb-0 fw-bold">--:--:--</h3>
-                <small id="date-london" class="text-light">---</small>
-            </div>
-        </div>
-        <div class="col-12 col-md-4 mb-3">
-            <div class="card bg-warning text-dark p-4 rounded-3 shadow-sm hover-shadow transition-all">
-                <h5><i class="fas fa-clock me-2"></i>Tokyo (JST)</h5>
-                <h3 id="clock-tokyo" class="mb-0 fw-bold">--:--:--</h3>
-                <small id="date-tokyo" class="text-dark">---</small>
+
+        <div class="col-12 col-xl-5">
+            <div class="glass-panel h-100 p-4">
+                <div class="section-title mb-3">@Localizer["QuickCities"]</div>
+                <div class="d-grid gap-3">
+                    <div class="quick-city">
+                        <div class="fw-semibold">Cairo</div>
+                        <div class="fs-3 fw-bold" data-clock-city="Africa/Cairo">--:--:--</div>
+                    </div>
+                    <div class="quick-city">
+                        <div class="fw-semibold">London</div>
+                        <div class="fs-3 fw-bold" data-clock-city="Europe/London">--:--:--</div>
+                    </div>
+                    <div class="quick-city">
+                        <div class="fw-semibold">New York</div>
+                        <div class="fs-3 fw-bold" data-clock-city="America/New_York">--:--:--</div>
+                    </div>
+                    <div class="quick-city">
+                        <div class="fw-semibold">Tokyo</div>
+                        <div class="fs-3 fw-bold" data-clock-city="Asia/Tokyo">--:--:--</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+</section>
 
-    @if (User.Identity != null && User.Identity.IsAuthenticated)
-    {
-        <div class="mt-5 p-4 bg-white rounded-3 shadow-sm text-start">
-            <h3 class="mb-4 border-bottom pb-2"><i class="fas fa-chart-pie me-2"></i>Your Dashboard Analytics</h3>
-            <div class="row">
-                <div class="col-md-3 mb-3">
-                    <div class="card border-info">
-                        <div class="card-body text-info text-center">
-                            <h5 class="card-title">Total Tasks</h5>
-                            <h2 class="display-4 fw-bold">@ViewBag.TotalTasks</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-3">
-                    <div class="card border-primary">
-                        <div class="card-body text-primary text-center">
-                            <h5 class="card-title">Active Tasks</h5>
-                            <h2 class="display-4 fw-bold">@ViewBag.ActiveTasks</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-3">
-                    <div class="card border-success">
-                        <div class="card-body text-success text-center">
-                            <h5 class="card-title">Completed Tasks</h5>
-                            <h2 class="display-4 fw-bold">@ViewBag.CompletedTasks</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-3 mb-3">
-                    <div class="card border-danger">
-                        <div class="card-body text-danger text-center">
-                            <h5 class="card-title">High Priority</h5>
-                            <h2 class="display-4 fw-bold">@ViewBag.HighPriorityTasks</h2>
-                        </div>
-                    </div>
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <section class="task-shell">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
+            <div>
+                <div class="section-title">@Localizer["DashboardAnalytics"]</div>
+                <div class="muted-copy">Overview of your current productivity and delivery pace.</div>
+            </div>
+            <a asp-controller="Tasks" asp-action="Index" class="btn btn-primary">
+                <i class="fas fa-tasks me-2"></i>@Localizer["ManageMyTasks"]
+            </a>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="metric-card metric-primary">
+                    <div class="small text-uppercase opacity-75 mb-2">@Localizer["TotalTasks"]</div>
+                    <div class="display-6 fw-bold">@ViewBag.TotalTasks</div>
                 </div>
             </div>
-            <div class="text-center mt-4">
-                <a asp-controller="Tasks" asp-action="Index" class="btn btn-lg btn-primary"><i class="fas fa-tasks me-2"></i>Manage My Tasks</a>
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="metric-card metric-success">
+                    <div class="small text-uppercase opacity-75 mb-2">@Localizer["ActiveTasks"]</div>
+                    <div class="display-6 fw-bold">@ViewBag.ActiveTasks</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="metric-card metric-slate">
+                    <div class="small text-uppercase opacity-75 mb-2">@Localizer["CompletedTasks"]</div>
+                    <div class="display-6 fw-bold">@ViewBag.CompletedTasks</div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="metric-card metric-danger">
+                    <div class="small text-uppercase opacity-75 mb-2">@Localizer["HighPriorityTasks"]</div>
+                    <div class="display-6 fw-bold">@ViewBag.HighPriorityTasks</div>
+                </div>
             </div>
         </div>
-    }
-    else
-    {
-        <div class="mt-5 p-5 bg-light rounded-3 shadow-sm">
-            <h3>Please <a asp-controller="Account" asp-action="Login">Log in</a> or <a asp-controller="Account" asp-action="Register">Register</a> to manage your personal tasks.</h3>
+    </section>
+}
+else
+{
+    <section class="auth-shell text-center">
+        <span class="badge rounded-pill text-bg-light mb-3">Secure Access</span>
+        <h2 class="auth-heading mb-3">@Localizer["Welcome"]</h2>
+        <p class="floating-note mb-4">@Localizer["LoginPrompt"] <a asp-controller="Account" asp-action="Login">@Localizer["Login"]</a> @Localizer["Or"] <a asp-controller="Account" asp-action="Register">@Localizer["Register"]</a> @Localizer["ToManageTasks"]</p>
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-2">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-dark">@Localizer["Login"]</a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-primary">@Localizer["Register"]</a>
         </div>
-    }
-</div>
+    </section>
+}
 
 @section Scripts {
     <script>
+        const timezoneSelect = document.getElementById('timezone-select');
+        const selectedClock = document.getElementById('selected-clock');
+        const selectedDate = document.getElementById('selected-date');
+        const selectedLocation = document.getElementById('selected-location');
+        const selectedTimezone = document.getElementById('selected-timezone');
+
+        function formatTime(now, timeZone, locale) {
+            return new Intl.DateTimeFormat(locale, {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false,
+                timeZone
+            }).format(now);
+        }
+
+        function formatDate(now, timeZone, locale) {
+            return new Intl.DateTimeFormat(locale, {
+                weekday: 'long',
+                month: 'long',
+                day: 'numeric',
+                year: 'numeric',
+                timeZone
+            }).format(now);
+        }
+
         function updateClocks() {
             const now = new Date();
-            
-            const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
-            const dateOptions = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
-            
-            // Format Cairo
-            const cairoTime = new Intl.DateTimeFormat('en-US', { ...timeOptions, timeZone: 'Africa/Cairo' }).format(now);
-            const cairoDate = new Intl.DateTimeFormat('en-US', { ...dateOptions, timeZone: 'Africa/Cairo' }).format(now);
-            document.getElementById('clock-cairo').innerText = cairoTime;
-            document.getElementById('date-cairo').innerText = cairoDate;
+            const locale = document.documentElement.lang || 'en';
+            const selectedOption = timezoneSelect.options[timezoneSelect.selectedIndex];
+            const selectedZone = selectedOption.value;
 
-            // Format London
-            const londonTime = new Intl.DateTimeFormat('en-US', { ...timeOptions, timeZone: 'Europe/London' }).format(now);
-            const londonDate = new Intl.DateTimeFormat('en-US', { ...dateOptions, timeZone: 'Europe/London' }).format(now);
-            document.getElementById('clock-london').innerText = londonTime;
-            document.getElementById('date-london').innerText = londonDate;
+            selectedClock.textContent = formatTime(now, selectedZone, locale);
+            selectedDate.textContent = formatDate(now, selectedZone, locale);
+            selectedLocation.textContent = selectedOption.dataset.label;
+            selectedTimezone.textContent = selectedZone;
 
-            // Format Tokyo
-            const tokyoTime = new Intl.DateTimeFormat('en-US', { ...timeOptions, timeZone: 'Asia/Tokyo' }).format(now);
-            const tokyoDate = new Intl.DateTimeFormat('en-US', { ...dateOptions, timeZone: 'Asia/Tokyo' }).format(now);
-            document.getElementById('clock-tokyo').innerText = tokyoTime;
-            document.getElementById('date-tokyo').innerText = tokyoDate;
+            document.querySelectorAll('[data-clock-city]').forEach((element) => {
+                const zone = element.getAttribute('data-clock-city');
+                element.textContent = formatTime(now, zone, locale);
+            });
         }
-        
+
+        timezoneSelect.addEventListener('change', updateClocks);
         setInterval(updateClocks, 1000);
         updateClocks();
     </script>

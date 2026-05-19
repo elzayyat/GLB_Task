@@ -1,138 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <data name="Home" xml:space="preserve">
-    <value>الرئيسية</value>
-  </data>
-  <data name="MyTasks" xml:space="preserve">
-    <value>مهامي</value>
-  </data>
-  <data name="Login" xml:space="preserve">
-    <value>تسجيل الدخول</value>
-  </data>
-  <data name="Register" xml:space="preserve">
-    <value>تسجيل جديد</value>
-  </data>
-  <data name="Logout" xml:space="preserve">
-    <value>تسجيل خروج</value>
-  </data>
-  <data name="Welcome" xml:space="preserve">
-    <value>أهلاً بك في تطبيق المهام العالمي</value>
-  </data>
-  <data name="CreateTask" xml:space="preserve">
-    <value>إنشاء مهمة</value>
-  </data>
-  <data name="EditTask" xml:space="preserve">
-    <value>تعديل المهمة</value>
-  </data>
-  <data name="ExportCSV" xml:space="preserve">
-    <value>تصدير CSV</value>
-  </data>
-  <data name="Title" xml:space="preserve">
-    <value>العنوان</value>
-  </data>
-  <data name="Description" xml:space="preserve">
-    <value>الوصف</value>
-  </data>
-  <data name="Priority" xml:space="preserve">
-    <value>الأولوية</value>
-  </data>
-  <data name="Category" xml:space="preserve">
-    <value>الفئة</value>
-  </data>
-  <data name="DueDate" xml:space="preserve">
-    <value>تاريخ الاستحقاق</value>
-  </data>
-  <data name="Tags" xml:space="preserve">
-    <value>الوسوم</value>
-  </data>
-  <data name="Progress" xml:space="preserve">
-    <value>التقدم</value>
-  </data>
-  <data name="SearchPlaceholder" xml:space="preserve">
-    <value>ابحث عن المهام...</value>
-  </data>
-  <data name="AllStatuses" xml:space="preserve">
-    <value>كل الحالات</value>
-  </data>
-  <data name="Active" xml:space="preserve">
-    <value>نشطة</value>
-  </data>
-  <data name="Completed" xml:space="preserve">
-    <value>مكتملة</value>
-  </data>
-  <data name="AllCategories" xml:space="preserve">
-    <value>كل الفئات</value>
-  </data>
-  <data name="Newest" xml:space="preserve">
-    <value>الأحدث</value>
-  </data>
-  <data name="Oldest" xml:space="preserve">
-    <value>الأقدم</value>
-  </data>
-  <data name="HighestPriority" xml:space="preserve">
-    <value>الأعلى أولوية</value>
-  </data>
-  <data name="SaveTask" xml:space="preserve">
-    <value>حفظ المهمة</value>
-  </data>
-  <data name="UpdateTask" xml:space="preserve">
-    <value>تحديث المهمة</value>
-  </data>
-  <data name="BackToTasks" xml:space="preserve">
-    <value>العودة للمهام</value>
-  </data>
-  <data name="TotalTasks" xml:space="preserve">
-    <value>إجمالي المهام</value>
-  </data>
-  <data name="ActiveTasks" xml:space="preserve">
-    <value>المهام النشطة</value>
-  </data>
-  <data name="CompletedTasks" xml:space="preserve">
-    <value>المهام المكتملة</value>
-  </data>
-  <data name="General" xml:space="preserve">
-    <value>عام</value>
-  </data>
-  <data name="Work" xml:space="preserve">
-    <value>عمل</value>
-  </data>
-  <data name="Personal" xml:space="preserve">
-    <value>شخصي</value>
-  </data>
-  <data name="Health" xml:space="preserve">
-    <value>صحة</value>
-  </data>
-  <data name="High" xml:space="preserve">
-    <value>مرتفع</value>
-  </data>
-  <data name="Medium" xml:space="preserve">
-    <value>متوسط</value>
-  </data>
-  <data name="Low" xml:space="preserve">
-    <value>منخفض</value>
-  </data>
-  <data name="Search" xml:space="preserve">
-    <value>بحث</value>
-  </data>
-  <data name="MarkActive" xml:space="preserve">
-    <value>تعيين كنشط</value>
-  </data>
-  <data name="MarkComplete" xml:space="preserve">
-    <value>تعيين كمكتمل</value>
-  </data>
-  <data name="DeleteConfirmation" xml:space="preserve">
-    <value>هل أنت متأكد أنك تريد حذف هذه المهمة؟ لا يمكن التراجع عن هذا الإجراء.</value>
-  </data>
-  <data name="ClearCompleted" xml:space="preserve">
-    <value>مسح المكتملة</value>
-  </data>
-  <data name="Clone" xml:space="preserve">
-    <value>استنساخ</value>
-  </data>
-  <data name="HighestProgress" xml:space="preserve">
-    <value>الأعلى تقدما</value>
-  </data>
-  <data name="LowestProgress" xml:space="preserve">
-    <value>الأقل تقدما</value>
-  </data>
+  <data name="AppName" xml:space="preserve"><value>تطبيق المهام العالمي</value></data>
+  <data name="Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="ThemeToggle" xml:space="preserve"><value>تبديل المظهر</value></data>
+  <data name="Greeting" xml:space="preserve"><value>مرحبًا، {0}!</value></data>
+  <data name="Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="MyTasks" xml:space="preserve"><value>مهامي</value></data>
+  <data name="Login" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Register" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Logout" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Welcome" xml:space="preserve"><value>أهلًا بك في تطبيق المهام العالمي</value></data>
+  <data name="GlobalClock" xml:space="preserve"><value>ساعة عالمية مع تغيير المنطقة الزمنية مباشرة</value></data>
+  <data name="SelectRegion" xml:space="preserve"><value>اختر دولة أو مدينة لتغيير الساعة فورًا.</value></data>
+  <data name="CurrentDate" xml:space="preserve"><value>التاريخ الحالي</value></data>
+  <data name="TimeZone" xml:space="preserve"><value>المنطقة الزمنية</value></data>
+  <data name="QuickCities" xml:space="preserve"><value>مدن للمقارنة السريعة</value></data>
+  <data name="DashboardAnalytics" xml:space="preserve"><value>إحصائيات لوحة التحكم</value></data>
+  <data name="ManageMyTasks" xml:space="preserve"><value>إدارة مهامي</value></data>
+  <data name="LoginPrompt" xml:space="preserve"><value>يرجى</value></data>
+  <data name="Or" xml:space="preserve"><value>أو</value></data>
+  <data name="ToManageTasks" xml:space="preserve"><value>لإدارة مهامك الشخصية.</value></data>
+  <data name="CreateTask" xml:space="preserve"><value>إنشاء مهمة</value></data>
+  <data name="EditTask" xml:space="preserve"><value>تعديل المهمة</value></data>
+  <data name="ExportCSV" xml:space="preserve"><value>تصدير CSV</value></data>
+  <data name="Title" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Description" xml:space="preserve"><value>الوصف</value></data>
+  <data name="Priority" xml:space="preserve"><value>الأولوية</value></data>
+  <data name="Category" xml:space="preserve"><value>الفئة</value></data>
+  <data name="DueDate" xml:space="preserve"><value>تاريخ الاستحقاق</value></data>
+  <data name="Tags" xml:space="preserve"><value>الوسوم</value></data>
+  <data name="TagsPlaceholder" xml:space="preserve"><value>وسوم مفصولة بفواصل</value></data>
+  <data name="TagsHint" xml:space="preserve"><value>مثال: اجتماع، عاجل، تصميم</value></data>
+  <data name="Progress" xml:space="preserve"><value>التقدم</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>ابحث في المهام...</value></data>
+  <data name="AllStatuses" xml:space="preserve"><value>كل الحالات</value></data>
+  <data name="Active" xml:space="preserve"><value>نشطة</value></data>
+  <data name="Completed" xml:space="preserve"><value>مكتملة</value></data>
+  <data name="AllCategories" xml:space="preserve"><value>كل الفئات</value></data>
+  <data name="Newest" xml:space="preserve"><value>الأحدث</value></data>
+  <data name="Oldest" xml:space="preserve"><value>الأقدم</value></data>
+  <data name="HighestPriority" xml:space="preserve"><value>الأعلى أولوية</value></data>
+  <data name="SaveTask" xml:space="preserve"><value>حفظ المهمة</value></data>
+  <data name="UpdateTask" xml:space="preserve"><value>تحديث المهمة</value></data>
+  <data name="BackToTasks" xml:space="preserve"><value>العودة إلى المهام</value></data>
+  <data name="TotalTasks" xml:space="preserve"><value>إجمالي المهام</value></data>
+  <data name="ActiveTasks" xml:space="preserve"><value>المهام النشطة</value></data>
+  <data name="CompletedTasks" xml:space="preserve"><value>المهام المكتملة</value></data>
+  <data name="HighPriorityTasks" xml:space="preserve"><value>المهام عالية الأولوية</value></data>
+  <data name="General" xml:space="preserve"><value>عام</value></data>
+  <data name="Work" xml:space="preserve"><value>عمل</value></data>
+  <data name="Personal" xml:space="preserve"><value>شخصي</value></data>
+  <data name="Health" xml:space="preserve"><value>صحة</value></data>
+  <data name="High" xml:space="preserve"><value>مرتفع</value></data>
+  <data name="Medium" xml:space="preserve"><value>متوسط</value></data>
+  <data name="Low" xml:space="preserve"><value>منخفض</value></data>
+  <data name="Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="MarkActive" xml:space="preserve"><value>تعيين كنشطة</value></data>
+  <data name="MarkComplete" xml:space="preserve"><value>تعيين كمكتملة</value></data>
+  <data name="DeleteConfirmation" xml:space="preserve"><value>هل أنت متأكد من حذف هذه المهمة؟ لا يمكن التراجع عن هذا الإجراء.</value></data>
+  <data name="ClearCompleted" xml:space="preserve"><value>حذف المكتملة</value></data>
+  <data name="Clone" xml:space="preserve"><value>نسخ</value></data>
+  <data name="HighestProgress" xml:space="preserve"><value>أعلى تقدم</value></data>
+  <data name="LowestProgress" xml:space="preserve"><value>أقل تقدم</value></data>
+  <data name="NoTasksFound" xml:space="preserve"><value>لا توجد مهام مطابقة.</value></data>
+  <data name="Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="EmailAddress" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="RememberMe" xml:space="preserve"><value>تذكرني</value></data>
+  <data name="PasswordHint" xml:space="preserve"><value>يجب أن تحتوي على 8 أحرف أو أكثر، وحرف كبير، وحرف صغير، ورقم، ورمز.</value></data>
 </root>
